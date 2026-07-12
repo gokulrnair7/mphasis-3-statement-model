@@ -1,4 +1,4 @@
-# Mphasis Ltd — 3-Statement Financial Model
+# Integrated 3-Statement Financial Model & Scenario Planning Engine: Mphasis Ltd.
 
 **A fully linked historical model of Mphasis Ltd (consolidated), FY2024–FY2026 — where the Income Statement, Balance Sheet, and Cash Flow Statement connect and the balance sheet actually balances.**
 
