@@ -40,13 +40,13 @@ Every derived number is a **formula**, not a typed value. The only hardcoded cel
 ## Model Screenshots
 
 **Income Statement**
-![Income Statement](income-statement.png)
+![Income Statement](income-statement_forecast.png)
 
 **Balance Sheet — note the Balance Check = 0.00 across all three years**
-![Balance Sheet](balance-sheet.png)
+![Balance Sheet](balance-sheet_forecast.png)
 
 **Cash Flow Statement — closing cash links to the balance sheet**
-![Cash Flow Statement](cashflow-statement.png)
+![Cash Flow Statement](cashflow-statement_forecast.png)
 
 ---
 
