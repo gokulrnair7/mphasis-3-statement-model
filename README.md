@@ -1,102 +1,124 @@
 # Integrated 3-Statement Financial Model & Scenario Planning Engine: Mphasis Ltd.
 
-**A fully linked historical model of Mphasis Ltd (consolidated), FY2024–FY2026 — where the Income Statement, Balance Sheet, and Cash Flow Statement connect and the balance sheet actually balances.**
+Three years of Mphasis Ltd's reported financials (FY24-FY26) rebuilt as a linked system, then extended into an FY27-FY29 driver-based forecast with a Bear/Base/Bull toggle.
 
-> Scope, stated honestly: this is a **linked historical model**, not a forecast. It rebuilds three years of reported financials as a connected system. Forward projections (driver-based forecasting) are a planned Stage 2 and are **not** included here.
-
----
-
-## What this is (and why it exists)
-
-Most people can copy three financial statements into Excel. Far fewer can make them *talk to each other*. That's the whole point of a 3-statement model, and it's what I set out to prove I could do.
-
-I took Mphasis Ltd's actual reported numbers, rebuilt all three statements in Excel, and wired them together so that the same figures flow between statements the way they do in real accounting — profit into reserves, cash into the balance sheet — and the balance sheet still ties out to the rupee. When "Assets = Liabilities + Equity" holds *because of the links, not because I typed it*, the model is doing its job.
-
-I picked Mphasis deliberately: an IT services company with near-zero debt, no inventory, and a single clean business. That keeps the mechanics visible instead of buried under complexity — the right choice for a model whose purpose is to demonstrate the linkages clearly.
+All figures in ₹ Crores. Everything below shows the Base case unless stated otherwise.
 
 ---
 
-## The three links that make it a *model*, not three tables
+## What this is
 
-| # | Link | From → To | What it proves |
+The point of a 3-statement model is that the statements feed each other instead of sitting side by side. This one does that for Mphasis Ltd's reported figures, then builds a forecast on top of the result.
+
+I picked Mphasis because it keeps the mechanics visible: an IT services company carrying almost no debt, no inventory, and one business line.
+
+The project has two stages, and they are validated differently.
+
+| Stage | Period | What it does | Strength of validation |
 |---|---|---|---|
-| 1 | **Profit → Reserves** | Net Profit (Income Statement) → Reserves roll-forward (Balance Sheet) | Retained earnings accumulate on the balance sheet |
-| 2 | **Cash flow → Balance Sheet** | Closing Cash (Cash Flow Statement) → Cash line (Balance Sheet) | The period's cash movement resolves into the cash balance |
-| 3 | **Cash carved from Other Assets** | Reported "Other Assets" − Cash (referenced from Assumptions) | Splitting cash into its own line without changing total assets |
-
-Every derived number is a **formula**, not a typed value. The only hardcoded cells are genuine raw inputs (reported figures), entered once in a labelled area and referenced everywhere else. That's the discipline that lets the model flow when an input changes.
+| 1. Historical linkage | FY24-FY26 | Reported figures rebuilt as a connected system | Genuine. Closing cash comes independently from the cash flow statement and ties to the audited annual report. |
+| 2. Forecast engine | FY27-FY29 | Eight drivers, scenario toggle, full 3-statement projection | Structural. Cash is the balancing plug, so the balance check cannot fail. See limitations. |
 
 ---
 
-## How I built it
+## The links that make it a model
 
-1. **Income Statement** — entered reported figures; Operating Profit, PBT, and Net Profit are computed, not typed.
-2. **Balance Sheet** — built both halves, then added a **Reserves roll-forward** (Opening + Net Profit − Dividends + Other Equity Adjustments = Closing) so reserves are *calculated* from profit, not pasted.
-3. **Cash Flow Statement** — rebuilt the Operating/Investing/Financing structure, including the **"Effect of exchange rate changes"** line, so closing cash reconciles exactly to the audited annual report.
-4. **Linked cash** — split cash out of "Other Assets," then linked the balance sheet's cash line to the cash flow's closing cash.
-5. **Validated** — the balance check reads **0.00 across all three years**, with cash flowing live from the cash flow statement into the balance sheet.
+| # | Link | From, to |
+|---|---|---|
+| 1 | Profit into reserves | Net Profit (IS) to the reserves roll-forward (BS) |
+| 2 | Cash flow into the balance sheet | Closing Cash (CF) to the Cash line (BS) |
+| 3 | Cash carved out of Other Assets | Reported "Other Assets" less Cash, referenced from Assumptions |
+| 4 | Scenario into the whole model | One cell, through `CHOOSE`/`MATCH`, into revenue growth and operating margin, and from there into all three statements |
+
+Every derived number is a formula. The only hardcoded cells are raw inputs: reported figures and driver assumptions, entered once and referenced everywhere else.
 
 ---
-## Model Screenshots
 
-**Income Statement**
+## The forecast engine
+
+Eight drivers sit on the `Forecast Assumptions` sheet. Two of them are controlled by the scenario switch, and the rest stay constant across cases.
+
+| Driver | Base | Scenario-controlled |
+|---|---|---|
+| Revenue growth % | 10.0% | Yes |
+| Operating margin % | 18.75% | Yes |
+| Tax rate % | 25.8% | No |
+| Dividend payout % | 63% | No |
+| Other income (% of revenue) | 1.8% | No |
+| Depreciation (% of revenue) | 3.5% | No |
+| Interest (₹ Cr, flat) | 204 | No |
+| Capex (% of revenue) | 4.0% | No |
+
+Change one cell and all three statements re-run.
+
+FY29 output by scenario:
+
+| Case | Growth | Revenue | Operating profit | Net profit | Cash |
+|---|---|---|---|---|---|
+| Bear | 5.0% | 18,383 | 3,125 | 1,936 | 3,569 |
+| Base | 10.0% | 21,136 | 3,963 | 2,523 | 3,342 |
+| Bull | 14.0% | 23,526 | 4,705 | 3,043 | 3,134 |
+
+The cash column runs backwards, and that is correct. Other Assets stood at ₹ 8,454 Cr in FY26, roughly double Other Liabilities at ₹ 4,419 Cr. When both scale with revenue, growth ties up more working capital than it releases. Mphasis consumes cash as it grows, and because cash is the forecast plug, the drain surfaces there.
+
+---
+
+## Model screenshots
+
+Income Statement, with FY24-FY26 actuals and the FY27-FY29 forecast:
+
 ![Income Statement](income-statement_forecast.png)
 
-**Balance Sheet — note the Balance Check = 0.00 across all three years**
+Balance Sheet, with the balance check at 0.00 across all six years:
+
 ![Balance Sheet](balance-sheet_forecast.png)
 
-**Cash Flow Statement — closing cash links to the balance sheet**
+Cash Flow, showing the historical reconciliation alongside the forecast indirect-method build:
+
 ![Cash Flow Statement](cashflow-statement_forecast.png)
+
+Forecast Assumptions, with the eight drivers and the scenario switch:
+
+![Forecast Assumptions](forecast-assumptions.png)
 
 ---
 
-## Reconciliation anchors (the proof it works)
+## Reconciliation
 
-| Check | FY24 | FY25 | FY26 |
-|---|---|---|---|
-| Net Profit (₹ Cr) | 1,554.82 | 1,702.13 | 1,862.61 |
-| Total Assets = Total Liab. & Equity (₹ Cr) | 14,000.33 | 14,744.33 | 17,781.92 |
-| Closing Cash (₹ Cr) | 804.91 | 986.34 | 1,122.92 |
-| **Balance Check** | **0.00** | **0.00** | **0.00** |
+|  | FY24 | FY25 | FY26 | FY27 | FY28 | FY29 |
+|---|---|---|---|---|---|---|
+| Revenue | 13,278.52 | 14,229.99 | 15,879.65 | 17,467.62 | 19,214.38 | 21,135.81 |
+| Net Profit | 1,554.82 | 1,702.13 | 1,862.61 | 2,058.48 | 2,279.46 | 2,522.54 |
+| Closing Cash | 804.91 | 986.34 | 1,122.92 | 1,828.73 | 2,567.21 | 3,341.63 |
+| Total Assets | 14,000.33 | 14,744.33 | 17,781.92 | 19,420.51 | 21,185.05 | 23,088.13 |
+| Balance Check | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-Closing cash ties to the FY26 Annual Report's audited Consolidated Cash Flow Statement.
+Closing cash for FY24 to FY26 ties to the audited Consolidated Statement of Cash Flows in the FY2026 Annual Report. For FY27 to FY29, balance sheet cash equals forecast cash flow closing cash to the paisa.
 
 ---
 
 ## Data sources
 
-- **Income Statement & Balance Sheet:** screener.in (consolidated, summarised).
-- **Cash Flow Statement & closing cash balances:** Mphasis FY2026 Annual Report — Consolidated Statement of Cash Flows.
-- **Units:** all figures standardised to **₹ Crores** (annual-report figures were in ₹ million and converted ÷10).
+Income statement and balance sheet figures come from screener.in, consolidated and summarised. The cash flow statement and closing cash balances come from the Mphasis FY2026 Annual Report. Everything is standardised to ₹ Crores; the annual report presents figures in ₹ million, so those were divided by 10. The forecast drivers are my own assumptions, informed by the FY24-FY26 ratios, and are not company guidance.
 
 ---
 
-## Honest limitations (read this — it's the point)
+## Honest limitations
 
-A model is only trustworthy if you're upfront about where it's approximate. Mine has three known simplifications, and I'd rather flag them than have them found:
+A model is only worth trusting if you say where it is approximate. Six things I would rather flag myself than have someone else find.
 
-1. **The reserves "plug."** Reserves moved by more than retained earnings each year, so the roll-forward carries an *Other Equity Adjustments* line (~₹214–435 Cr/yr). This captures items that bypass the P&L and hit equity directly — mainly **OCI (foreign-currency translation** on Mphasis's overseas subsidiaries) and **share-based-payment (ESOP) reserves**.
-2. **Dividends are estimated,** not actual. I derived them from the payout ratio (payout % × net profit) rather than actual dividends paid, so a small dividend-estimate residual also sits inside the plug above. Replacing this with reported dividends paid would shrink and clean the plug — a planned refinement.
-3. **Historical only.** This is three years of *linked historicals*. It does not project forward. Driver-based forecasting is Stage 2.
+1. Cash is the forecast plug, so the FY27-FY29 balance check proves nothing. It is derived as Total Liabilities and Equity minus every other asset, which forces the check to zero arithmetically. The FY24-FY26 check is a real test, because cash there comes independently from the cash flow statement. The same caveat covers the forecast cash tie between the two statements: both sides trace back to the same figure, so agreement is an identity rather than a validation.
 
----
+2. Reserves moved by more than retained earnings in each historical year, so the roll-forward carries an Other Equity Adjustments line of roughly ₹ 214 to ₹ 435 Cr a year. Most of that is OCI on foreign currency translation, plus share-based payment reserves. I hold it flat at ₹ 435.10 Cr through the forecast, which is a placeholder and not a projection.
 
-## What this demonstrates
+3. Dividends are estimated from the payout ratio rather than taken from actual dividends paid, so a small residual sits inside that plug.
 
-- Linked 3-statement modelling (the interlock between IS, BS, and CF)
-- Reserves roll-forward and cash-flow reconciliation, including the FX-effect line
-- Reference-driven model design — no hardcoded derived values
-- Reconciling data across two sources and standardising units
-- The judgment to state assumptions and limitations plainly
+4. Only two of the eight drivers respond to the scenario switch. Tax, payout, other income, depreciation, capex and interest are identical in Bear, Base and Bull. A real downside case would also compress margins through fixed-cost deleverage.
+
+5. There is no debt schedule. Interest stays flat at ₹ 204 Cr whatever happens to borrowings or cash, and borrowings, investments and CWIP are held constant through the forecast.
+
+6. One growth rate covers all three forecast years, so there is no ramp, and there is no working capital days schedule. Other Assets and Other Liabilities simply scale with revenue.
 
 ---
 
-## What's next (Stage 2 - Forecasting & Dynamic Modeling)
-
-The next phase of this project involves transitioning the historical baseline into a fully dynamic, forward-looking evaluation tool.
-    >Driver-Based Forecasting: Developing a 3-to-5-year forward projection driven by core operational variables, including granular revenue growth vectors, EBITDA margin expansion assumptions, Capex schedules, and working capital efficiency ratios.
-    >3-Statement Integration: Linking the forecasted Income Statement and Cash Flow metrics dynamically back into the Balance Sheet.
-
----
-
-*Built as a portfolio project to demonstrate financial-modelling fundamentals. Figures are from public filings; any approximations are flagged above.*
+I built this as a portfolio project to demonstrate financial modelling fundamentals. The figures come from public filings, and every assumption and approximation is flagged above.
