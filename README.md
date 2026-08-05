@@ -1,6 +1,6 @@
 # Integrated 3-Statement Financial Model & Scenario Planning Engine: Mphasis Ltd.
 
-Three years of Mphasis Ltd's reported financials (FY24-FY26) rebuilt as a linked system, then extended into an FY27-FY29 driver-based forecast with a Bear/Base/Bull toggle.
+Three years of Mphasis Ltd's reported financials (FY24-FY26) rebuilt as a linked system, then extended into an FY27-FY29 driver-based forecast with a Bear/Base/Bull toggle and a one-page executive summary.
 
 All figures in ₹ Crores. Everything below shows the Base case unless stated otherwise.
 
@@ -12,12 +12,13 @@ The point of a 3-statement model is that the statements feed each other instead 
 
 I picked Mphasis because it keeps the mechanics visible: an IT services company carrying almost no debt, no inventory, and one business line.
 
-The project has two stages, and they are validated differently.
+The project has three stages, and the first two are validated differently.
 
 | Stage | Period | What it does | Strength of validation |
 |---|---|---|---|
 | 1. Historical linkage | FY24-FY26 | Reported figures rebuilt as a connected system | Genuine. Closing cash comes independently from the cash flow statement and ties to the audited annual report. |
 | 2. Forecast engine | FY27-FY29 | Eight drivers, scenario toggle, full 3-statement projection | Structural. Cash is the balancing plug, so the balance check cannot fail. See limitations. |
+| 3. Executive summary | FY24-FY29 | KPIs and charts pulled by formula from the statements | Reporting layer. Every figure references the model rather than repeating it. |
 
 ---
 
@@ -63,6 +64,32 @@ The cash column runs backwards, and that is correct. Other Assets stood at ₹ 8
 
 ---
 
+## Executive summary
+
+The `Executive Summary` sheet is the reporting layer. It carries a six-year performance table, four KPIs, and two charts, all referencing the statements rather than restating them. FY27-FY29 columns are suffixed F and shaded so no reader has to work out which years are projected.
+
+| Particulars | FY24A | FY25A | FY26A | FY27F | FY28F | FY29F |
+|---|---|---|---|---|---|---|
+| Revenue | 13,278.52 | 14,229.99 | 15,879.65 | 17,467.62 | 19,214.38 | 21,135.81 |
+| Revenue YoY growth % | | 7.2% | 11.6% | 10.0% | 10.0% | 10.0% |
+| Operating profit | 2,421.89 | 2,646.98 | 2,978.19 | 3,275.18 | 3,602.70 | 3,962.97 |
+| Operating margin % | 18.24% | 18.60% | 18.75% | 18.75% | 18.75% | 18.75% |
+| Net income | 1,554.82 | 1,702.13 | 1,862.61 | 2,058.48 | 2,279.46 | 2,522.54 |
+| Net income margin % | 11.71% | 11.96% | 11.73% | 11.78% | 11.86% | 11.93% |
+
+Four KPIs, each with the reading that goes with it:
+
+| Metric | Value | What it says |
+|---|---|---|
+| Revenue CAGR FY24-26 (A) | 9.4% | Growth was uneven. FY25 came in at 7.2%, FY26 at 11.6% |
+| Revenue CAGR FY26-29 (F) | 10.0% | Slightly above what the company actually did. A round assumption, not a bottom-up build |
+| FY27 free cash flow | 1,567.55 | Covers 78% of the ₹ 1,296.84 Cr dividend. The payout is funded by cash the business makes |
+| Cash growth FY26 to FY29 | 197.6% | Cash nearly triples in the Base case, though the Bear case ends with more of it. See the note on working capital above |
+
+Two charts sit alongside. A revenue column chart running FY24 to FY29, with the forecast bars in a lighter shade and the CAGR assumption written on the plot area rather than left for the reader to infer. And an FY27 cash flow bridge, opening cash through operating, investing and financing, closing at ₹ 1,828.73 Cr, with a reconciliation check that reads zero.
+
+---
+
 ## Model screenshots
 
 Income Statement, with FY24-FY26 actuals and the FY27-FY29 forecast:
@@ -105,7 +132,7 @@ Income statement and balance sheet figures come from screener.in, consolidated a
 
 ## Honest limitations
 
-A model is only worth trusting if you say where it is approximate. Six things I would rather flag myself than have someone else find.
+A model is only worth trusting if you say where it is approximate. Seven things I would rather flag myself than have someone else find.
 
 1. Cash is the forecast plug, so the FY27-FY29 balance check proves nothing. It is derived as Total Liabilities and Equity minus every other asset, which forces the check to zero arithmetically. The FY24-FY26 check is a real test, because cash there comes independently from the cash flow statement. The same caveat covers the forecast cash tie between the two statements: both sides trace back to the same figure, so agreement is an identity rather than a validation.
 
@@ -118,6 +145,8 @@ A model is only worth trusting if you say where it is approximate. Six things I 
 5. There is no debt schedule. Interest stays flat at ₹ 204 Cr whatever happens to borrowings or cash, and borrowings, investments and CWIP are held constant through the forecast.
 
 6. One growth rate covers all three forecast years, so there is no ramp, and there is no working capital days schedule. Other Assets and Other Liabilities simply scale with revenue.
+
+7. Operating margin is held at the FY26 actual of 18.75% across the whole forecast. That is a deliberate choice rather than a view: I would rather hold the last observed margin than assume an expansion I cannot support. It does mean the model shows no operating leverage as revenue grows.
 
 ---
 
